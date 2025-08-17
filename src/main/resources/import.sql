@@ -1,0 +1,10 @@
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Maria', '2000-10-18', 2009.44, 'Operador');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('João', '1990-05-12', 2284.38, 'Operador');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Caio', '1961-05-02', 9836.14, 'Coordenador');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Miguel', '1988-10-14', 19119.88, 'Diretor');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Alice', '1995-01-05', 2234.68, 'Recepcionista');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Heitor', '1999-11-19', 1582.72, 'Operador');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Arthur', '1993-03-31', 4071.84, 'Contador');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Laura', '1994-07-08', 3017.45, 'Gerente');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Heloísa', '2003-05-24', 1606.85, 'Eletricista');
+INSERT INTO tb_employees (name, birth_date, salary, title) VALUES ('Helena', '1996-09-02', 2799.93, 'Gerente');
