@@ -1,7 +1,6 @@
 package dev.danielmesquita.employeemanager.dto;
 
 import dev.danielmesquita.employeemanager.entities.Employee;
-
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -9,10 +8,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class EmployeeDTO {
-    private String name;
-    private BigDecimal salary;
-    private String birthDate;
-    private String title;
+  private String name;
+  private BigDecimal salary;
+  private String birthDate;
+  private String title;
 
   public EmployeeDTO(Employee e) {
     this.name = e.getName();
@@ -58,13 +57,10 @@ public class EmployeeDTO {
     return date.format(formatter);
   }
 
-  public String toString() {
-    return "Employee{" +
-            "name='" + name + '\'' +
-            ", formattedSalary='" + salary + '\'' +
-            ", formattedBirthDate='" + birthDate + '\'' +
-            ", title='" + title + '\'' +
-            '}';
+  private String formatSalary(BigDecimal salary) {
+    NumberFormat nf = NumberFormat.getInstance(new Locale("pt", "BR"));
+    nf.setMinimumFractionDigits(2);
+    nf.setMaximumFractionDigits(2);
+    return nf.format(salary);
   }
-
 }

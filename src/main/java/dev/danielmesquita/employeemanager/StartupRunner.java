@@ -29,6 +29,8 @@ public class StartupRunner implements CommandLineRunner {
             .findFirst()
             .orElse(null);
 
+    // Remove the employee with the specified name
+    System.out.println("Removing employee with name: " + employeeToFind);
     employees.remove(employeeToRemove);
 
     if (employeeToRemove != null) {
@@ -37,6 +39,8 @@ public class StartupRunner implements CommandLineRunner {
       System.out.println("No employee found with the name: " + employeeToFind);
     }
 
+    // Print all employees
+    System.out.println("Current employees:");
     employees.forEach(
         employeeDTO ->
             System.out.println(
@@ -49,13 +53,20 @@ public class StartupRunner implements CommandLineRunner {
                     + ", Title: "
                     + employeeDTO.getTitle()));
 
-    // Increase employee salaries by 10%
+    // Increase employee salaries by 10% and print
     System.out.println("Increasing employee salaries by 10%...");
     employees.forEach(
         employee -> {
           employee.setSalary(employee.getSalary().multiply(new BigDecimal("1.10")));
         });
-    System.out.println("Updated employee salaries: " + employees);
+    employees.forEach(
+        employee ->
+            System.out.println(
+                " - "
+                    + employee.getName()
+                    + " (New Salary: "
+                    + employeeService.formatSalary(employee.getSalary())
+                    + ")"));
 
     // Group employees by title
     System.out.println("Grouping employees by title...");
