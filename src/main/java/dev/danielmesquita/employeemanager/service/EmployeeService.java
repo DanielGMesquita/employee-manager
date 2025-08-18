@@ -19,8 +19,7 @@ public class EmployeeService {
     return entities.stream().map(EmployeeDTO::new).toList();
   }
 
-  public String getTotalSalary() {
-    List<EmployeeDTO> employees = getAllEmployees();
+  public String getTotalSalary(List<EmployeeDTO> employees) {
     BigDecimal totalSalary =
         employees.stream().map(EmployeeDTO::getSalary).reduce(BigDecimal.ZERO, BigDecimal::add);
     return formatSalary(totalSalary);

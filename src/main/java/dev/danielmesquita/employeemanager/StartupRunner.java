@@ -146,7 +146,8 @@ public class StartupRunner implements CommandLineRunner {
         });
 
     // Print total salary of all employees
-    System.out.println("Total salary of all employees: " + employeeService.getTotalSalary());
+    System.out.println(
+        "Total salary of all employees: " + employeeService.getTotalSalary(employees));
 
     // Print how much minimum wage is worth in the current employee's salary
     BigDecimal minimumWage = new BigDecimal("1212.00");
