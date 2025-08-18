@@ -22,34 +22,41 @@ public class StartupRunner implements CommandLineRunner {
 
     List<EmployeeDTO> employees = new ArrayList<>(employeeService.getAllEmployees());
 
-    // Remover funcionário
+    // Remove employee
     System.out.println("Removing employee with name 'João'...");
     employeeService.removeEmployeeByName(employees, "João");
     System.out.println("Employee removed successfully!");
 
-    // Exibir todos os funcionários
+    // Show all employees
     System.out.println("All employees:");
     employeePrinter.printAllEmployees(employees);
 
-    // Aumentar salários
+    // Raise salaries
+    System.out.println("Increasing all salaries by 10%...");
     employeeService.increaseAllSalaries(employees, new BigDecimal("0.10"));
 
-    // Ordenar por nome
+    // Order by name
+    System.out.println("Sorting employees by name...");
     List<EmployeeDTO> sortedEmployees = employeeService.sortByName(employees);
 
-    // Exibir
+    // Print sorted employees
     System.out.println("Employees ordered by name:");
     employeePrinter.printAllEmployees(sortedEmployees);
 
-    // Agrupar por título
+    // Group by title
+    System.out.println("Grouping employees by title...");
     Map<String, List<EmployeeDTO>> grouped = employeeService.groupByTitle(employees);
     System.out.println("Employees grouped by title:");
     employeePrinter.printEmployeesByTitle(grouped);
 
-    // Total de salários
+    // Total salary
+    System.out.println("Calculating total salary of all employees...");
     employeePrinter.printTotalSalary(employees);
 
-    // Salários em termos de mínimo
+    // Employees in terms of minimum wage
+    System.out.println("Calculating employees' salaries in terms of minimum wage...");
+    // Assuming the minimum wage is 1212.00 BRL
+    // This value can be adjusted as needed
     BigDecimal minimumWage = new BigDecimal("1212.00");
     employeePrinter.printEmployeesInMinimumWage(employees, minimumWage);
   }
